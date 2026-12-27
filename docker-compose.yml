@@ -2,14 +2,22 @@ services:
   angular-frontend:
     build:
       context: .
+      dockerfile: Dockerfile.dev
     container_name: angular-frontend
     image: angular-frontend
     ports:
       - "4200:4200"
     volumes:
-      - './src:/src'
-    # restart: always
+      - ./src:/src
+      - angular_node_modules:/src/node_modules
     working_dir: /src
+    environment:
+      NG_CLI_ANALYTICS: "false"
     command:
-    - npm
-    - start
+      - npm
+      - start
+    stdin_open: true
+    tty: true
+
+volumes:
+  angular_node_modules:

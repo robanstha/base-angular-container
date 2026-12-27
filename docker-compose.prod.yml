@@ -1,0 +1,10 @@
+services:
+  angular-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: angular-frontend-prod
+    image: angular-frontend-prod
+    ports:
+      - "8080:80"
+    restart: unless-stopped
