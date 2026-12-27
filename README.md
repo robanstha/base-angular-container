@@ -3,93 +3,142 @@
 ![Angular](https://img.shields.io/badge/Angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 ![License](https://img.shields.io/github/license/robanstha/base-angular-container?style=for-the-badge)
 
----
+A production-ready Angular starter with a Make-driven workflow, Docker development and production images, CI, and GitHub Pages deployment.
 
-A streamlined, production-ready container base for Angular applications, engineered to enhance efficiency and facilitate deployment. This repository provides a robust foundation for developers aiming to containerize Angular applications seamlessly with Docker.
+## Features
 
-## 🚀 Key Features
+- Angular 19 application with standalone components
+- Makefile with a self-documenting `make help` menu
+- Development container with live reload
+- Multi-stage production image served by nginx
+- GitHub Actions CI for type-check, tests, and production builds
+- GitHub Actions workflow that deploys the static app to GitHub Pages
 
-- Optimized for Angular: Pre-configured for optimal performance in production environments.
-- Docker Integration: Effortlessly containerize Angular applications for scalable deployment.
-- Cross-Platform Compatibility: Deployable across diverse environments and platforms.
-- Highly Customizable: Easily adaptable to meet specific project requirements.
+## Prerequisites
 
-## 🏗️ Prerequisites
+- Node.js 22 (see `.nvmrc`)
+- npm
+- GNU Make
+- Docker and Docker Compose, if you want the container workflow
 
-Ensure the following tools are installed on your system:
+## Quick start
 
-- Node.js (v16 or higher)
-- Angular CLI (latest version)
-- Docker
-
-## 📦 Getting Started
-
-### 1. Clone the Repository
-```
+```bash
 git clone https://github.com/robanstha/base-angular-container.git
 cd base-angular-container
+make install
+make start
 ```
 
-### 2. Build docker image
-(Note: Edit container and image name in docker-compose as per required)
-Use Docker compose to build the container image for your Angular application:
+Open [http://localhost:4200](http://localhost:4200).
+
+Run `make` or `make help` to see every target.
+
+## Make targets
+
+| Target | Description |
+| --- | --- |
+| `make help` | Show the colored help menu |
+| `make install` | Install Angular dependencies |
+| `make start` | Start the Angular development server |
+| `make build` | Create a production build |
+| `make test` | Run unit tests |
+| `make check` | Type-check, test, and build |
+| `make docker-up` | Start the development container |
+| `make docker-prod-up` | Build and run the production nginx image |
+| `make pages-build` | Build a static bundle for GitHub Pages |
+
+## Docker
+
+Development, with the source mounted for live reload:
+
+```bash
+make docker-up
 ```
-docker-compose build
+
+The app is available at [http://localhost:4200](http://localhost:4200).
+
+Production image, served by nginx:
+
+```bash
+make docker-prod-up
 ```
 
-### 3. Install Dependencies
-Run the following command to install all required Node.js dependencies:
-```
-docker run --name angular-frontend -it --rm -p 4200:4200 -v ./src:/src  angular-frontend npm install
-```
+The production container is available at [http://localhost:8080](http://localhost:8080).
 
-### 4. Run the Docker Container
+You can also use Compose directly:
 
-Start the Docker container and expose it on port 4200:
-```
-docker-compose up
+```bash
+docker compose up --build
+docker compose -f docker-compose.prod.yml up --build
 ```
 
-### 6. Open the Application
+## GitHub Pages
 
-Open your browser and navigate to:
-http://localhost:4200
+Yes. This repository can deploy to GitHub Pages with GitHub Actions.
 
-You should now see your Angular application running inside the container.
+The workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
-## 🗂️ Project Structure
+1. Builds the Angular app with the Pages base href
+2. Copies `index.html` to `404.html` so client-side routes work
+3. Publishes `src/dist/angular-frontend/browser`
 
+After the first push to `main`:
+
+1. Open **Settings → Pages**
+2. Set **Source** to **GitHub Actions** if it is not already selected
+3. Wait for the **Deploy to GitHub Pages** workflow to finish
+
+The site is then available at:
+
+```text
+https://robanstha.github.io/base-angular-container/
+```
+
+To preview the Pages build locally:
+
+```bash
+make pages-build
+npx --yes serve src/dist/angular-frontend/browser
+```
+
+## Project structure
+
+```text
 base-angular-container/
-├── src/               # Angular source files
-├── Dockerfile         # Docker configuration
-├── angular.json       # Angular CLI configuration
-├── package.json       # Node dependencies
-└── README.md          # Project documentation
+├── .github/workflows/     # CI and GitHub Pages deployment
+├── docker/nginx.conf      # Production nginx config
+├── src/                   # Angular application
+├── Dockerfile             # Production multi-stage image
+├── Dockerfile.dev         # Development image
+├── docker-compose.yml     # Development Compose stack
+├── docker-compose.prod.yml
+├── Makefile               # Local workflow entry point
+└── README.md
+```
 
-## 🛠️ Customization Options
+## Customization
 
-- Environment Variables: Define environment-specific configurations in src/environments/.
-- Dockerfile Adjustments: Update the Dockerfile to include additional dependencies or steps as required.
-- Angular CLI Configuration: Modify angular.json to align with custom build processes or settings.
+- Replace the starter UI in `src/src/app/`
+- Adjust Angular CLI settings in `src/angular.json`
+- Change nginx behavior in `docker/nginx.conf`
+- Keep the Pages `base-href` in sync with the repository name if you rename the project
 
-## 📃 License
+## License
 
-This project is licensed under the MIT License. For further details, refer to the LICENSE file.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
-## 🤝 Contribution Guidelines
+## Contributing
 
-We welcome contributions to this repository. To contribute:
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature-name`
+3. Commit your changes: `git commit -m 'Add feature or fix'`
+4. Push the branch: `git push origin feature-name`
+5. Open a pull request
 
-1. Fork the repository.
-2. Create a feature branch: git checkout -b feature-name
-3. Commit your modifications: git commit -m 'Add feature or fix'
-4. Push the branch: git push origin feature-name
-5. Submit a pull request for review.
+## Contact
 
-## 📬 Contact Information
-
-For inquiries, feedback, or support, please contact:
-
-- GitHub: @robanstha
+- GitHub: [@robanstha](https://github.com/robanstha)

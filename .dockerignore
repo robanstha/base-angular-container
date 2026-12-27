@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.DS_Store
+**/.angular
+**/coverage
+**/dist
+**/node_modules
+**/out-tsc
+**/*.md
+Makefile
+LICENSE
+docker-compose*.yml

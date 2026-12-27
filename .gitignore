@@ -1,2 +1,30 @@
-.angular
-node_modules
+# Dependencies
+node_modules/
+src/node_modules/
+
+# Build output
+dist/
+src/dist/
+.angular/
+src/.angular/
+out-tsc/
+src/out-tsc/
+
+# Tests
+coverage/
+src/coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
