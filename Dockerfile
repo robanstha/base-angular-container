@@ -12,7 +12,7 @@ COPY src/ ./
 RUN npm run build -- --configuration production
 
 # ---------- Serve with nginx ----------
-FROM nginx:1.27-alpine AS production
+FROM nginx:1.31-alpine AS production
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/angular-frontend/browser /usr/share/nginx/html
